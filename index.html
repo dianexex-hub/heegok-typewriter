@@ -70,8 +70,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
       <button data-a="openFile">파일 열기 (.json, .txt)</button>
       <button data-a="saveJson">작품 파일로 저장 (.json)</button>
       <button data-a="expFountain">Fountain (.fountain, 다른 시나리오 앱용)</button>
+      <small>아래아한글 (.hwpx)</small>
+      <button data-a="hwpPlan">기획안</button>
+      <button data-a="hwpScript">대본</button>
+      <button data-a="hwpBoth">기획안 + 대본 (공모전 제출용)</button>
       <small>대본 내보내기</small>
-      <button data-a="expHtml">서식 있는 대본 (.html, 인쇄용)</button>
+      <button data-a="expHtml">서식 있는 대본 (.html, 인쇄·PDF용)</button>
+      <button data-a="expHtmlBoth">기획안 + 대본 (.html, 인쇄·PDF용)</button>
       <button data-a="expTxt">텍스트 대본 (.txt)</button>
       <button data-a="expMd">마크다운 (.md)</button>
       <small class="gd">Google Drive</small>
@@ -82,7 +87,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   </div>
   <button class="pri" id="openR">AI</button>
 </header>
-<input type="file" id="fileIn" accept=".json,.txt,.md,.fountain" hidden>
+<input type="file" id="fileIn" accept=".json,.txt,.md,.fountain,.hwpx,.hwp" hidden>
 <input type="file" id="fontIn" accept=".woff2,.woff,.ttf,.otf" hidden>
 
 <style>
@@ -101,6 +106,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ch input,.ch textarea,.fld input,.fld textarea{width:100%;border:1px solid var(--line);background:transparent;border-radius:6px;padding:7px 9px;font-size:16px}
 .ch input{font:700 16px var(--serif);color:var(--blue);border-color:transparent;padding-left:4px}
 .ch textarea{font-size:14px;resize:vertical;min-height:40px;margin-top:6px}
+.ch .row2{display:grid;grid-template-columns:5em 1fr;gap:6px;margin-top:6px}.ch input.mini2{font:14px var(--ui);color:var(--ink);border:1px solid var(--line);padding:6px 8px}
 .ch .meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center;margin-top:6px}
 .ch .meta button{font-size:12px;min-height:28px;padding:0 8px;color:var(--mute)}
 .fld{margin-bottom:12px}.fld label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
@@ -125,6 +131,29 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .bar button{background:var(--paper);border:1px solid var(--line);font-size:13px;min-height:36px}
 .bar button.on{border-color:var(--ink);font-weight:600}
 .bar .sp1{flex:1}
+.vt{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:3px;margin-right:6px}
+.vt button{border:0!important;min-height:30px;font-size:13px;color:var(--mute)}
+.vt button.on{background:var(--ink)!important;color:var(--paper);font-weight:600}
+body.planv #tbtns,body.planv #ed,body.planv #sampleNote{display:none!important}
+#plan{font-size:16px;line-height:1.75}
+.pl-sec{margin:0 0 34px}
+.pl-sec h2{font:400 20px/1.3 var(--sign);margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.pl-sec h2 small{font:12px var(--ui);color:var(--mute)}
+.pl-hint{font:13px/1.5 var(--ui);color:var(--mute);margin:0 0 8px}
+.pf{width:100%;border:1px solid transparent;border-bottom-color:var(--line);background:transparent;font:inherit;color:inherit;resize:none;overflow:hidden;padding:6px 4px;border-radius:6px;font-family:var(--serif)}
+.pf:hover{border-color:var(--line)}.pf:focus{outline:2px solid var(--blue);outline-offset:1px;background:color-mix(in srgb,var(--gel) 10%,transparent)}
+.pl-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-bottom:30px}
+.pl-meta label{font:12px var(--ui);color:var(--mute)}
+.pl-ch{display:grid;grid-template-columns:minmax(0,9em) minmax(0,5em) minmax(0,1fr);gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.pl-ch .pf.desc{grid-column:1/-1}
+.pl-ch .nm{font-weight:700;color:var(--blue)}
+.pl-ch .ops{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
+.pl-ch .ops button{font:12px var(--ui);color:var(--mute);min-height:28px;padding:0 8px;border:1px solid var(--line)}
+.pl-cnt{font:12px var(--ui);color:var(--mute);text-align:right}
+.pl-cnt.over{color:var(--red)}
+.pl-total{font:13px var(--ui);background:var(--panel);border-radius:10px;padding:10px 14px;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.pl-total b{font-weight:600}
+@media(max-width:600px){.pl-ch{grid-template-columns:1fr 4.5em}.pl-ch .pf.role{grid-column:1/-1}}
 .bar kbd{font:11px Pret;color:var(--mute);margin-left:4px}
 .paper{max-width:820px;margin:0 auto;background:var(--paper);border-radius:4px;box-shadow:0 1px 0 var(--line),0 18px 40px #0000001f;padding:clamp(24px,6vw,72px) clamp(18px,6vw,80px);min-height:80vh;font:var(--fs)/var(--lh) var(--serif)}
 .head{text-align:center;margin-bottom:36px;border-bottom:1px solid var(--line);padding-bottom:24px}
@@ -161,6 +190,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </style>
 <main class="desk" id="desk">
   <div class="bar" id="bar">
+    <div class="vt" role="tablist" aria-label="보기"><button data-view="script" class="on">원고</button><button data-view="plan">기획안</button></div>
     <span id="tbtns" style="display:contents"></span>
     <span class="sp1"></span>
     <button id="undo" aria-label="되돌리기">↶</button><button id="redo" aria-label="다시 실행">↷</button>
@@ -170,6 +200,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     <p class="sample" id="sampleNote" hidden>처음 여는 분을 위한 예시 작품이에요. ‘내 작품 → 새 작품’으로 시작하세요.</p>
     <datalist id="chars"></datalist>
     <div id="ed"></div>
+    <div id="plan" hidden></div>
   </article>
 </main>
 
@@ -177,6 +208,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .ai{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
 .ai h2{font:400 18px var(--sign);margin:0;padding:16px 16px 4px;display:flex;align-items:center;justify-content:space-between}
 .ai h2 .who{display:flex;align-items:center;gap:6px}.mini{width:34px;height:31px}
+.aicfg{font:12px var(--ui);min-height:26px;padding:0 10px;border:1px solid var(--line);margin-left:4px}
 .ai .sub{padding:0 16px 10px;font-size:12px;color:var(--mute)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 16px}
 .acts button{background:var(--paper);border:1px solid var(--line);text-align:left;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.35}
@@ -199,7 +231,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </style>
 <aside class="ai" id="right">
   <h2><span class="who"><svg class="mini" viewBox="0 0 120 110" aria-hidden="true"><use href="#piniSym"/></svg>핀이 · AI 드라마투르그</span> <button class="mb" id="closeR" aria-label="닫기">✕</button></h2>
-  <div class="sub" id="aiSub">핀이가 비추는 곳(커서)을 기준으로 도와줘요.</div>
+  <div class="sub"><span id="aiSub">핀이가 비추는 곳(커서)을 기준으로 도와줘요.</span> <button class="aicfg" id="aiCfg">AI 연결</button></div>
   <div class="acts">
     <button data-ai="cont"><b>이어 쓰기</b>커서 뒤로 장면을 이어서</button>
     <button data-ai="polish"><b>대사 다듬기</b>현재 대사의 대안 3개</button>
@@ -309,19 +341,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="js/hwpx.js"></script>
+<script src="js/ai.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
 const KEY='daebonsil.v1';
-const VERSION='1.0',BUILD_TIME='2026-12-08 01:15';
+const VERSION='1.1',BUILD_TIME='2026-12-08 03:30';
 const MODES={
  play:{brand:'희곡타자기',work:'희곡',types:['scene','stage','line','note'],name:{scene:'장면',stage:'지문',line:'대사',note:'메모'},ph:{scene:'장 제목 — 예: 2장. 옥상, 새벽',stage:'인물의 움직임, 무대의 변화',line:'대사',note:'나만 보는 메모 (내보낼 때 빠져요)'},next:{scene:'stage',stage:'line',line:'line',note:'line'}},
  screen:{brand:'시나리오타이퍼',work:'시나리오',types:['scene','stage','line','trans','note'],name:{scene:'씬',stage:'지문',line:'대사',trans:'전환',note:'메모'},ph:{scene:'장소 / 낮·밤 — 예: 연습실 / 밤',stage:'카메라에 보이는 행동과 장면',line:'대사',trans:'컷 · 디졸브 · 페이드 아웃',note:'나만 보는 메모 (내보낼 때 빠져요)'},next:{scene:'stage',stage:'line',line:'line',trans:'scene',note:'line'}}};
 const M=()=>MODES[(typeof P!=='undefined'&&P&&P.kind)||'play'];
 
-function samplePlay(){return{v:1,id:uid(),sample:true,title:'빈 의자',subtitle:'단막',author:'',time:'현재, 밤',place:'소극장 연습실',synopsis:'첫 공연을 사흘 앞둔 밤, 주연 배우가 사라진 연습실에 연출과 막내 배우만 남는다.',
+function samplePlay(){return{v:1,id:uid(),sample:true,title:'빈 의자',subtitle:'단막',author:'',time:'현재, 밤',place:'소극장 연습실',plan:{genre:'드라마',format:'단막 · 약 50분',logline:'첫 공연을 사흘 앞두고 주연이 사라지자, 그의 대사를 전부 외운 막내 배우가 빈 의자에 앉으려 한다.',intent:'무대 위의 빈자리는 누구의 것인가. 기회와 배신이 같은 얼굴을 하고 오는 순간을, 연습실이라는 가장 작은 극장에서 들여다보고 싶었다.',story:'첫 공연을 사흘 앞둔 밤, 연출 해온은 연락이 끊긴 주연 민재를 기다리며 연습실에 남아 있다. 막내 배우 도윤이 들어와 자신이 민재의 대사를 모두 외우고 있다고 털어놓는다.'},
 characters:[{id:uid(),name:'해온',desc:'연출, 30대. 일정과 숫자로 불안을 누른다.',voice:'짧고 단정한 문장. 질문을 질문으로 받는다.'},{id:uid(),name:'도윤',desc:'막내 배우, 20대. 대사를 전부 외우고 있다.',voice:'말끝을 흐리다가 중요한 말만 또박또박.'}],
 blocks:[{t:'scene',x:'1장. 연습실, 밤'},{t:'stage',x:'불 꺼진 연습실. 한가운데 의자 하나. 해온이 대본을 넘기고 있다. 문이 열리고 도윤이 들어온다.'},{t:'line',s:'도윤',x:'아직 계셨네요. 다들 간 줄 알고…'},{t:'line',s:'해온',x:'민재 씨는?'},{t:'line',s:'도윤',x:'전화를 안 받아요. 오늘만 세 번째.'},{t:'stage',x:'해온, 대본을 덮는다.'},{t:'line',s:'해온',x:'사흘 남았어. 사흘이면 뭘 할 수 있을 것 같아?'},{t:'line',s:'도윤',x:'(의자를 본다) 저 자리, 제가 서 봐도 돼요?'},{t:'note',x:'여기서 해온이 바로 대답하지 않게. 침묵을 길게.'}].map(b=>({id:uid(),s:'',...b})),updated:Date.now()}}
 function blankPlay(kind){kind=kind||'play';return{v:1,id:uid(),kind,title:kind==='screen'?'제목 없는 시나리오':'제목 없는 희곡',subtitle:'',author:'',time:'',place:'',synopsis:'',characters:[],blocks:[{id:uid(),t:'scene',s:'',x:kind==='screen'?'':'1장'},{id:uid(),t:'stage',s:'',x:''}],updated:Date.now()}}
@@ -347,7 +381,7 @@ const B=id=>P.blocks[idx(id)];
 function bHTML(b){const tx=`<div class="tx" contenteditable="plaintext-only" spellcheck="false" data-ph="${esc(M().ph[b.t]||'')}">${esc(b.x)}</div>`;
   return `<div class="b ${b.t}${b.id===cur?' cur':''}" data-id="${b.id}"><span class="tag">${M().name[b.t]||''}</span>${b.t==='line'?`<input class="sp" list="chars" value="${esc(b.s)}" placeholder="인물" aria-label="인물 이름">`:''}${tx}</div>`}
 function tbar(){const m=M();$('#tbtns').innerHTML=m.types.map((t,i)=>`<button data-t="${t}">${m.name[t]}<kbd>⌘${i+1}</kbd></button>`).join('');$('#brandTx').textContent=m.brand;document.title=m.brand;$$('[data-mode]').forEach(x=>x.classList.toggle('on',x.dataset.mode===(P.kind||'play')))}
-function render(){if(!P.blocks.length)P.blocks.push({id:uid(),t:'stage',s:'',x:''});if(P.kind!=='screen')P.blocks.forEach(b=>{if(b.t==='trans')b.t='stage'});$('#ed').className=P.kind==='screen'?'screen':'play';$('#ed').innerHTML=P.blocks.map(bHTML).join('');tbar();head();side();bar()}
+function render(){ensurePlan(P);if(document.body.classList.contains('planv'))setTimeout(planRender);if(!P.blocks.length)P.blocks.push({id:uid(),t:'stage',s:'',x:''});if(P.kind!=='screen')P.blocks.forEach(b=>{if(b.t==='trans')b.t='stage'});$('#ed').className=P.kind==='screen'?'screen':'play';$('#ed').innerHTML=P.blocks.map(bHTML).join('');tbar();head();side();bar()}
 function head(){$('#hTitle').textContent=P.title||('제목 없는 '+M().work);$('#hSub').textContent=[P.subtitle,P.author&&('작 '+P.author)].filter(Boolean).join(' · ');$('#ttl').value=P.title;$('#sampleNote').hidden=!P.sample;
   $('#chars').innerHTML=P.characters.map(c=>`<option value="${esc(c.name)}">`).join('');
   const w=$('#who'),v=w.value;w.innerHTML=P.characters.map(c=>`<option>${esc(c.name)}</option>`).join('')||'<option value="">인물 없음</option>';if(v)w.value=v}
@@ -358,7 +392,7 @@ function setCaret(el,off){el.focus();const s=getSelection(),r=document.createRan
 function focusB(id,where=0,sp=false){const e=elOf(id);if(!e)return;setCur(id);if(sp&&e.querySelector('.sp')){const i=e.querySelector('.sp');i.focus();i.select()}else setCaret(e.querySelector('.tx'),where);e.scrollIntoView({block:'nearest'})}
 function setCur(id){if(cur===id)return;$$('.b.cur').forEach(x=>x.classList.remove('cur'));cur=id;elOf(id)?.classList.add('cur');bar();markScene()}
 function nextSpeaker(i){const a=P.blocks[i];if(a.t!=='line'||!a.s)return'';for(let j=i-1;j>=0;j--){const b=P.blocks[j];if(b.t==='scene')break;if(b.t==='line'&&b.s&&b.s!==a.s)return b.s}return''}
-function ensureChar(n){n=(n||'').trim();if(n&&!P.characters.some(c=>c.name===n)){P.characters.push({id:uid(),name:n,desc:'',voice:''});head();side()}}
+function ensureChar(n){n=(n||'').trim();if(n&&!P.characters.some(c=>c.name===n)){P.characters.push({id:uid(),name:n,desc:'',voice:'',age:'',role:''});head();side()}}
 function setType(id,t){const b=B(id);if(!b||b.t===t)return;b.t=t;if(t==='line'&&!b.s){b.s=nextSpeaker(idx(id))||''}commit();render();saveSoon();focusB(id,'end',t==='line'&&!b.s)}
 function insertAfter(id,blocks){let i=id?idx(id):P.blocks.length-1;const c=P.blocks[i];if(c&&!c.x.trim()&&!(c.s||'').trim()&&c.t!=='scene'){P.blocks.splice(i,1);i--}P.blocks.splice(i+1,0,...blocks);blocks.forEach(b=>b.t==='line'&&ensureChar(b.s));commit();render();saveSoon();focusB(blocks[blocks.length-1].id,'end')}
 
@@ -416,17 +450,20 @@ function parseFountain(t){const out=[],ls=t.replace(/\r/g,'').split('\n');let i=
 function castText(){return P.characters.map(c=>`${c.name}${c.desc?' — '+c.desc:''}`).join('\n')}
 function asTxt(){return [P.title,P.subtitle,P.author&&('작 '+P.author),'',P.time&&('때: '+P.time),P.place&&('곳: '+P.place),'','[등장인물]',castText(),'',plainScript()].filter(x=>x!==false&&x!=null).join('\n').replace(/\n{3,}/g,'\n\n')}
 function asMd(){return `# ${P.title}\n\n${P.subtitle?'*'+P.subtitle+'*\n\n':''}${P.author?'작 '+P.author+'\n\n':''}## 등장인물\n\n${P.characters.map(c=>`- **${c.name}**${c.desc?' — '+c.desc:''}`).join('\n')}\n\n`+P.blocks.filter(b=>b.t!=='note').map(b=>b.t==='scene'?`\n## ${b.x}\n`:b.t==='stage'?`*(${b.x})*\n`:`**${b.s}** ${b.x.replace(/\n/g,'  \n')}\n`).join('\n')}
-function asHtml(){const sn=sceneNums(),scr=P.kind==='screen';const body=P.blocks.filter(b=>b.t!=='note').map(b=>b.t==='scene'?(scr?`<h2 class="sh">S#${sn[b.id]}. ${esc(b.x)}</h2>`:`<h2>${esc(b.x)}</h2>`):b.t==='stage'?(scr?`<p class="ac">${esc(b.x)}</p>`:`<p class="st">(${esc(b.x)})</p>`):b.t==='trans'?`<p class="tr">${esc(b.x)}</p>`:`<p class="ln"><b>${esc(b.s)}</b><span>${esc(b.x)}</span></p>`).join('\n');
-  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(P.title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap"><style>body{font:12pt/1.9 "Noto Serif KR",serif;max-width:170mm;margin:20mm auto;color:#111}h1{text-align:center;font-size:24pt;margin:0}.sub{text-align:center;color:#555}.meta{margin:28px 0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:12px 0}h2{text-align:center;font-size:14pt;margin:36px 0 12px;page-break-after:avoid}.st{font-style:italic;color:#444;margin:6px 0 6px 6em}.ln{display:grid;grid-template-columns:6em 1fr;margin:4px 0}.ln span{white-space:pre-wrap}.sh{text-align:left;border-bottom:1px solid #999;font-size:13pt}.ac{margin:6px 0;white-space:pre-wrap}.tr{text-align:right;font-weight:700;margin:10px 0}@media print{body{margin:0 auto}}</style></head><body><h1>${esc(P.title)}</h1><p class="sub">${esc([P.subtitle,P.author&&'작 '+P.author].filter(Boolean).join(' · '))}</p><div class="meta">${P.time?`<p>때: ${esc(P.time)}</p>`:''}${P.place?`<p>곳: ${esc(P.place)}</p>`:''}<p><b>등장인물</b></p>${P.characters.map(c=>`<p>${esc(c.name)}${c.desc?' — '+esc(c.desc):''}</p>`).join('')}</div>${body}</body></html>`}
+function planHtml(){const pl=P.plan,sec=(t,x)=>x&&x.trim()?`<h2 class="pl">${t}</h2><p class="pt">${esc(x)}</p>`:'';return `<h1>${esc(P.title)}</h1><p class="sub">${esc([pl.genre,pl.format,P.author&&'작 '+P.author].filter(Boolean).join(' · '))}</p>`+sec('로그라인',pl.logline)+sec('기획의도',pl.intent)+(P.characters.length?`<h2 class="pl">인물소개</h2>${P.characters.map(c=>`<p class="ci"><b>${esc(c.name)}</b>${c.age?' ('+esc(c.age)+')':''}${c.role?' · '+esc(c.role):''}<br>${esc(c.desc||'')}</p>`).join('')}`:'')+sec('전체 줄거리',pl.story)}
+function asHtml(withPlan){const sn=sceneNums(),scr=P.kind==='screen';const body=P.blocks.filter(b=>b.t!=='note').map(b=>b.t==='scene'?(scr?`<h2 class="sh">S#${sn[b.id]}. ${esc(b.x)}</h2>`:`<h2>${esc(b.x)}</h2>`):b.t==='stage'?(scr?`<p class="ac">${esc(b.x)}</p>`:`<p class="st">(${esc(b.x)})</p>`):b.t==='trans'?`<p class="tr">${esc(b.x)}</p>`:`<p class="ln"><b>${esc(b.s)}</b><span>${esc(b.x)}</span></p>`).join('\n');
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${esc(P.title)}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap"><style>body{font:12pt/1.9 "Noto Serif KR",serif;max-width:170mm;margin:20mm auto;color:#111}h1{text-align:center;font-size:24pt;margin:0}.sub{text-align:center;color:#555}.meta{margin:28px 0;border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:12px 0}h2{text-align:center;font-size:14pt;margin:36px 0 12px;page-break-after:avoid}.st{font-style:italic;color:#444;margin:6px 0 6px 6em}.ln{display:grid;grid-template-columns:6em 1fr;margin:4px 0}.ln span{white-space:pre-wrap}.sh{text-align:left;border-bottom:1px solid #999;font-size:13pt}.ac{margin:6px 0;white-space:pre-wrap}.tr{text-align:right;font-weight:700;margin:10px 0}h2.pl{text-align:left;font-size:13pt;border-bottom:1px solid #999;margin:28px 0 8px}.pt{white-space:pre-wrap;text-align:justify}.ci{margin:8px 0}.pb{page-break-before:always}@media print{body{margin:0 auto}}</style></head><body>${withPlan?planHtml()+'<div class="pb"></div>':''}<h1>${esc(P.title)}</h1><p class="sub">${esc([P.subtitle,P.author&&'작 '+P.author].filter(Boolean).join(' · '))}</p><div class="meta">${P.time?`<p>때: ${esc(P.time)}</p>`:''}${P.place?`<p>곳: ${esc(P.place)}</p>`:''}<p><b>등장인물</b></p>${P.characters.map(c=>`<p>${esc(c.name)}${c.desc?' — '+esc(c.desc):''}</p>`).join('')}</div>${body}</body></html>`}
 const fname=ext=>(P.title||M().work).replace(/[\\/:*?"<>|#&']/g,'').trim()+ext;
 let dl=null;
 const inClaude=()=>!!(window.claude&&window.claude.use);
 function directDownload(filename,data){try{const u=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}}
 async function save(filename,data){if(dl){try{await dl.save({filename,data});return toast('저장했어요: '+filename)}catch(e){if(e.code==='declined')return;if(e.code==='rate_limited')return toast('잠시 후 다시 시도하세요')}}
   else if(!inClaude()&&directDownload(filename,data))return toast('내려받았어요: '+filename);
+  if(typeof data!=='string')return toast('이 화면에서는 파일을 내려받을 수 없어요');
   modal(`<h3>복사해서 저장하세요</h3><p class="hint">이 화면에서는 파일을 바로 내려받을 수 없어요. 아래 내용을 복사해 ${esc(filename)}(으)로 저장하세요.</p><textarea readonly id="cpy"></textarea><div class="row"><button id="cpyB" class="pri">복사</button><button data-close>닫기</button></div>`);$('#cpy').value=data;$('#cpyB').onclick=()=>navigator.clipboard.writeText(data).then(()=>toast('복사했어요'),()=>{$('#cpy').select()})}
-function loadPlay(p,msg){if(!p||!Array.isArray(p.blocks))return toast('희곡 파일이 아니에요');p.id=p.id&&!lib.plays[p.id]?p.id:uid();p.characters=p.characters||[];p.blocks.forEach(b=>{b.id=b.id||uid();b.s=b.s||'';b.x=b.x||''});delete p.sample;P=p;cur=null;resetHist();render();persist();if(msg)toast(msg)}
-$('#fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=await f.text();
+function ensurePlan(p){p.plan=Object.assign({logline:'',intent:'',story:'',genre:'',format:''},p.plan||{});if(p.synopsis&&!p.plan.story){p.plan.story=p.synopsis}delete p.synopsis;(p.characters||[]).forEach(c=>{c.age=c.age||'';c.role=c.role||''});return p}
+function loadPlay(p,msg){if(!p||!Array.isArray(p.blocks))return toast('작품 파일이 아니에요');ensurePlan(p);p.id=p.id&&!lib.plays[p.id]?p.id:uid();p.characters=p.characters||[];p.blocks.forEach(b=>{b.id=b.id||uid();b.s=b.s||'';b.x=b.x||''});delete p.sample;P=p;cur=null;resetHist();render();persist();if(msg)toast(msg)}
+$('#fileIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(/\.hwpx$/i.test(f.name)){try{await importHwpx(await f.arrayBuffer(),f.name)}catch(x){toast('한글 문서를 읽지 못했어요: '+x.message)}return}if(/\.hwp$/i.test(f.name))return toast('예전 .hwp 파일은 못 읽어요. 한글에서 ‘다른 이름으로 저장 → HWPX’로 바꿔 주세요');const t=await f.text();
   if(/\.fountain$/i.test(f.name)||/^Title:/m.test(t.slice(0,200))&&/\n\n/.test(t)&&!/\.json$/i.test(f.name)){const p=blankPlay('screen');p.title=(t.match(/^Title:\s*(.+)$/m)||[])[1]||f.name.replace(/\.\w+$/,'');p.blocks=parseFountain(t);if(!p.blocks.length)return toast('읽을 대본이 없어요');p.characters=[...new Set(p.blocks.filter(b=>b.t==='line').map(b=>b.s))].map(n=>({id:uid(),name:n,desc:'',voice:''}));return loadPlay(p,'Fountain 대본을 시나리오로 가져왔어요')}
   if(/\.json$/i.test(f.name)){try{loadPlay(JSON.parse(t),'열었어요: '+f.name)}catch(x){toast('파일을 읽지 못했어요')}}
   else{const p=blankPlay(P.kind);p.title=f.name.replace(/\.\w+$/,'');p.blocks=parse(t);if(!p.blocks.length)return toast('읽을 대본이 없어요');loadPlay(p,'텍스트를 대본으로 가져왔어요 — 인물명: 대사, (지문), # 장면 형식을 인식해요');p.blocks.forEach(b=>b.t==='line'&&ensureChar(b.s));render();persist()}};
@@ -440,13 +477,13 @@ function markScene(){if(tab!=='scenes')return;const i=idx(cur);let sid=null;for(
 function side(){const p=$('#pane');if(document.activeElement&&p.contains(document.activeElement)&&tab!=='scenes')return;
   if(tab==='scenes'){const s=scenes();p.innerHTML=s.map(x=>`<button class="sc" data-go="${x.id}"><b>${esc(x.title)}</b><span>대사 ${x.lines} · ${esc([...x.chars].join(', ')||'인물 없음')}</span></button>`).join('')+`<button class="add" id="addScene">+ 새 ${M().name.scene}</button><p class="hint" style="margin-top:14px">Enter 다음 줄 · Shift+Enter 줄바꿈 · Tab 종류 바꾸기 · “이름: ” 입력하면 대사로 · 빈 대사에 “(” 입력하면 지문으로</p>`;markScene()}
   else if(tab==='chars'){const st=cstats();const extra=Object.keys(st).filter(n=>!P.characters.some(c=>c.name===n));
-    p.innerHTML=P.characters.map(c=>{const s=st[c.name]||{n:0,w:0,sc:new Set()};return `<div class="ch" data-c="${c.id}"><input value="${esc(c.name)}" data-f="name" aria-label="이름"><textarea data-f="desc" placeholder="누구인가 — 나이, 관계, 원하는 것">${esc(c.desc)}</textarea><textarea data-f="voice" placeholder="말투 — AI가 이 말투를 지켜요">${esc(c.voice)}</textarea><div class="meta"><span>대사 ${s.n} · ${s.w.toLocaleString()}자 · ${s.sc.size}개 장면</span><button data-delc="${c.id}">목록에서 빼기</button></div></div>`}).join('')+(extra.length?`<p class="hint">목록에 없는 이름: ${extra.map(esc).join(', ')}</p>`:'')+`<button class="add" id="addChar">+ 인물 추가</button>`}
+    p.innerHTML=P.characters.map(c=>{const s=st[c.name]||{n:0,w:0,sc:new Set()};return `<div class="ch" data-c="${c.id}"><input value="${esc(c.name)}" data-f="name" aria-label="이름"><div class="row2"><input data-f="age" placeholder="나이" value="${esc(c.age)}" class="mini2"><input data-f="role" placeholder="직업·관계" value="${esc(c.role)}" class="mini2"></div><textarea data-f="desc" placeholder="인물 소개 — 원하는 것, 숨기는 것 (기획안에 들어가요)">${esc(c.desc)}</textarea><textarea data-f="voice" placeholder="말투 — AI가 이 말투를 지켜요">${esc(c.voice)}</textarea><div class="meta"><span>대사 ${s.n} · ${s.w.toLocaleString()}자 · ${s.sc.size}개 장면</span><button data-delc="${c.id}">목록에서 빼기</button></div></div>`}).join('')+(extra.length?`<p class="hint">목록에 없는 이름: ${extra.map(esc).join(', ')}</p>`:'')+`<button class="add" id="addChar">+ 인물 추가</button>`}
   else{const s=scenes(),all=P.blocks.filter(b=>b.t!=='note').reduce((a,b)=>a+b.x.length,0),ln=P.blocks.filter(b=>b.t==='line').length;
-    p.innerHTML=[['title','제목'],['subtitle','부제'],['author','작가'],['time','때'],['place','곳']].map(([k,l])=>`<div class="fld"><label for="f-${k}">${l}</label><input id="f-${k}" data-m="${k}" value="${esc(P[k])}"></div>`).join('')+`<div class="fld"><label for="f-syn">시놉시스 — AI가 참고해요</label><textarea id="f-syn" data-m="synopsis" rows="4">${esc(P.synopsis)}</textarea></div>
+    p.innerHTML=[['title','제목'],['subtitle','부제'],['author','작가'],['time','때'],['place','곳']].map(([k,l])=>`<div class="fld"><label for="f-${k}">${l}</label><input id="f-${k}" data-m="${k}" value="${esc(P[k])}"></div>`).join('')+`<button class="add" id="goPlan" style="margin-bottom:14px">📝 기획안 쓰기 — 로그라인 · 기획의도 · 인물소개 · 줄거리</button>
     <div class="nums"><div><b>${s.filter(x=>x.title!=='(첫 장면 전)').length}</b><span>${M().name.scene}</span></div><div><b>${ln}</b><span>대사</span></div><div><b>${all.toLocaleString()}</b><span>글자 (메모 제외)</span></div><div><b>약 ${Math.max(1,Math.round(all/330))}분</b><span>${P.kind==='screen'?'예상 러닝타임, 대략':'예상 공연 시간, 대략'}</span></div></div><p class="hint" style="margin-top:10px">${P.kind==='screen'?'러닝타임':'공연 시간'}은 1분에 약 330자로 어림한 값이에요. 침묵과 움직임은 반영하지 않아요.</p>`}}
-$('#pane').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){focusB(g.dataset.go,'end');document.body.classList.remove('L')}
+$('#pane').addEventListener('click',e=>{if(e.target.id==='goPlan'){setView('plan');document.body.classList.remove('L');return}const g=e.target.closest('[data-go]');if(g){focusB(g.dataset.go,'end');document.body.classList.remove('L')}
   if(e.target.id==='addScene'){const n=scenes().length;insertAfter(P.blocks[P.blocks.length-1].id,[{id:uid(),t:'scene',s:'',x:P.kind==='screen'?'':`${n+1}장`},{id:uid(),t:'stage',s:'',x:''}])}
-  if(e.target.id==='addChar'){P.characters.push({id:uid(),name:'새 인물',desc:'',voice:''});saveSoon();head();side();$('#pane .ch:last-of-type input').select()}
+  if(e.target.id==='addChar'){P.characters.push({id:uid(),name:'새 인물',desc:'',voice:'',age:'',role:''});saveSoon();head();side();$('#pane .ch:last-of-type input').select()}
   const d=e.target.dataset.delc;if(d){P.characters=P.characters.filter(c=>c.id!==d);saveSoon();head();side()}});
 $('#pane').addEventListener('change',e=>{const m=e.target.dataset.m;if(m){P[m]=e.target.value;head();saveSoon();if(m==='title')delete P.sample;return}
   const ce=e.target.closest('[data-c]');if(!ce)return;const c=P.characters.find(x=>x.id===ce.dataset.c),f=e.target.dataset.f;
@@ -467,7 +504,7 @@ $('#libBtn').onclick=library;
 $('#fileBtn').onclick=e=>{e.stopPropagation();$('#fileDrop').classList.toggle('on')};
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('#fileDrop').classList.remove('on')});
 $('#fileDrop').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;$('#fileDrop').classList.remove('on');persist();
-  ({lib:library,openFile:()=>$('#fileIn').click(),saveJson:saveWork,expHtml:()=>save(fname('.html'),asHtml()),expTxt:()=>save(fname('.txt'),asTxt()),expMd:()=>save(fname('.md'),asMd()),expFountain:()=>save(fname(dl?'.fountain.txt':'.fountain'),asFountain()),settings:settingsUI,driveSave,driveOpen,driveDoc})[a]()});
+  ({lib:library,openFile:()=>$('#fileIn').click(),saveJson:saveWork,expHtml:()=>save(fname('.html'),asHtml()),expTxt:()=>save(fname('.txt'),asTxt()),expMd:()=>save(fname('.md'),asMd()),hwpPlan:()=>hwpOut('plan'),hwpScript:()=>hwpOut('script'),hwpBoth:()=>hwpOut('both'),expHtmlBoth:()=>save(fname(' 기획안+대본.html'),asHtml(true)),expFountain:()=>save(fname(dl?'.fountain.txt':'.fountain'),asFountain()),settings:settingsUI,driveSave,driveOpen,driveDoc})[a]()});
 $('#openL').onclick=()=>{document.body.classList.toggle('L');document.body.classList.remove('R')};
 $('#openR').onclick=()=>{document.body.classList.toggle('R');document.body.classList.remove('L')};
 $('#closeR').onclick=()=>document.body.classList.remove('R');
@@ -491,14 +528,14 @@ $('#box').addEventListener('click',async e=>{const b=e.target.closest('[data-dop
     closeM();obj?loadPlay(obj,'Drive에서 열었어요'):toast('파일 내용을 읽지 못했어요')}catch(x){closeM();driveErr(x)}});
 
 /* ---------- AI ---------- */
-let sample=null,ctl=null;
+let ctl=null;
 const FORMATS={play:'출력 형식(반드시 지킬 것): 한 줄에 하나씩. 대사는 "인물이름: 대사", 지문은 괄호로 감싼 "(지문)", 새 장은 "# 장 제목". 대사 안의 짧은 행동은 "(웃으며)"처럼 괄호로. 머리말·설명·마크다운 기호 없이 대본만 쓰세요.',
  screen:'출력 형식(반드시 지킬 것): 한 줄에 하나씩. 새 씬은 "S# 장소 / 낮·밤", 지문(카메라에 보이는 행동)은 괄호로 감싼 "(지문)", 대사는 "인물이름: 대사", 화면 전환은 "> 컷" 처럼. 목소리만 들리면 인물이름 뒤에 (E) 또는 (V.O.). 머리말·설명·마크다운 기호 없이 시나리오만 쓰세요.'};
 const FORMAT_=()=>FORMATS[P.kind==='screen'?'screen':'play'];
 function ctx(){const i=cur?idx(cur):P.blocks.length-1,upto=scriptText(P.blocks.slice(0,i+1),{notes:true}),rest=scriptText(P.blocks.slice(i+1)).slice(0,1500);
-  return `${P.kind==='screen'?'당신은 한국어 영화·영상 시나리오 집필을 돕는 숙련된 스크립트 에디터이자 공동 작가입니다. 장면은 카메라에 보이고 들리는 것으로만 쓰세요.':'당신은 한국어 희곡 집필을 돕는 숙련된 드라마투르그이자 공동 작가입니다.'} 작가의 문체와 인물의 말투를 존중하세요. [메모]로 시작하는 줄은 작가의 메모입니다.\n\n[작품]\n제목: ${P.title}\n${P.time?'때: '+P.time+'\n':''}${P.place?'곳: '+P.place+'\n':''}${P.synopsis?'시놉시스: '+P.synopsis+'\n':''}\n[등장인물]\n${P.characters.map(c=>`- ${c.name}${c.desc?': '+c.desc:''}${c.voice?' / 말투: '+c.voice:''}`).join('\n')||'(아직 없음)'}\n\n[커서까지의 대본]\n${upto.slice(-9000)}${rest?`\n\n[커서 뒤에 이미 있는 대본 — 참고만]\n${rest}`:''}`}
+  return `${P.kind==='screen'?'당신은 한국어 영화·영상 시나리오 집필을 돕는 숙련된 스크립트 에디터이자 공동 작가입니다. 장면은 카메라에 보이고 들리는 것으로만 쓰세요.':'당신은 한국어 희곡 집필을 돕는 숙련된 드라마투르그이자 공동 작가입니다.'} 작가의 문체와 인물의 말투를 존중하세요. [메모]로 시작하는 줄은 작가의 메모입니다.\n\n[작품]\n제목: ${P.title}\n${P.time?'때: '+P.time+'\n':''}${P.place?'곳: '+P.place+'\n':''}${P.plan.logline?'로그라인: '+P.plan.logline+'\n':''}${P.plan.intent?'기획의도: '+P.plan.intent.slice(0,1200)+'\n':''}${P.plan.story?'전체 줄거리: '+P.plan.story.slice(0,3000)+'\n':''}\n[등장인물]\n${P.characters.map(c=>`- ${c.name}${c.age?' ('+c.age+')':''}${c.role?', '+c.role:''}${c.desc?': '+c.desc:''}${c.voice?' / 말투: '+c.voice:''}`).join('\n')||'(아직 없음)'}\n\n[커서까지의 대본]\n${upto.slice(-9000)}${rest?`\n\n[커서 뒤에 이미 있는 대본 — 참고만]\n${rest}`:''}`}
 function out(h){$('#out').innerHTML=h}
-async function run(mode){if(!sample)return toast('이 화면에서는 AI를 쓸 수 없어요');document.body.classList.add('R');
+async function run(mode){if(!HGAI.status().ready){aiSetup();return}document.body.classList.add('R');
   const b=cur&&B(cur),who=$('#who').value,n=$('#len').value,q=$('#askTx').value.trim();let prompt;
   if(mode==='cont')prompt=`${ctx()}\n\n[요청]\n커서 위치 바로 다음에 이어지는 대본을 약 ${n}줄 써 주세요. 이미 쓴 내용을 반복하지 말고, 인물별 말투를 지키고, 지문은 꼭 필요한 만큼만.\n\n${FORMAT_()}`;
   else if(mode==='polish'){if(!b||b.t!=='line'||!b.x.trim())return toast('다듬을 대사에 커서를 두세요');prompt=`${ctx()}\n\n[요청]\n다음 대사를 같은 인물의 말투로, ${P.kind==='screen'?'화면에서':'무대에서'} 더 살아 있게 다듬은 대안 3개를 주세요. 서로 방향이 다르게(더 짧게 / 하위텍스트를 살려 / 리듬을 바꿔).\n대사 — ${b.s}: ${b.x}\n\n출력: 정확히 세 줄. "1) 대사" "2) 대사" "3) 대사". 인물 이름과 설명은 쓰지 마세요.`}
@@ -507,9 +544,9 @@ async function run(mode){if(!sample)return toast('이 화면에서는 AI를 쓸 
   else{if(!q)return $('#askTx').focus();prompt=`${ctx()}\n\n[작가의 요청]\n${q}\n\n대본을 새로 쓰거나 고쳐 쓰는 요청이면 ${FORMAT_()}\n그 외(질문, 의견)라면 짧고 구체적으로 답하세요.`}
   ctl?.abort();ctl=new AbortController();const label={cont:'이어 쓰는 중',polish:'다듬는 중',voice:'말투 보는 중',fb:'읽는 중',ask:'생각하는 중'}[mode];
   out(`<span class="busy">${label}…</span><pre id="stream"></pre><div class="row"><button class="g" id="stop">멈추기</button></div>`);$('#stop').onclick=()=>ctl.abort();
-  try{const r=await sample(prompt,{onText:({text})=>{const s=$('#stream');if(s)s.textContent=text},signal:ctl.signal,cache:false});show(mode,r.text,b)}
+  try{const t=await HGAI.stream(prompt,{onText:text=>{const s=$('#stream');if(s)s.textContent=text},signal:ctl.signal});show(mode,t,b)}
   catch(e){if(e.name==='AbortError'||e.code==='cancelled'||ctl.signal.aborted){const t=$('#stream')?.textContent;return t?show(mode,t,b):out('<p class="empty">멈췄어요.</p>')}
-    out(`<p class="empty">${e.code==='rate_limited'?'요청이 너무 잦아요. 잠시 후 다시 시도하세요.':e.code==='not_granted'?'AI 사용이 허용되지 않았어요.':'AI 응답을 받지 못했어요: '+esc((e.message||'').slice(0,140))}</p>`)}}
+    out(`<p class="empty">${e.code==='rate_limited'?'요청이 너무 잦아요. 잠시 후 다시 시도하세요.':e.code==='not_granted'?'AI 사용이 허용되지 않았어요.':e.status===401?'API 키가 맞지 않아요. AI 연결 설정을 확인하세요.':e instanceof TypeError?'AI 서버에 닿지 못했어요. 주소를 확인하거나, Claude 안에서 열었다면 외부 API는 쓸 수 없어요.':'AI 응답을 받지 못했어요: '+esc((e.message||'').slice(0,140))}</p><div class="row"><button class="g" id="aiCfg2">AI 연결 설정</button></div>`);$('#aiCfg2').onclick=aiSetup}}
 function show(mode,text,b){text=(text||'').trim();
   if(mode==='polish'){const alts=text.split('\n').map(l=>l.match(/^\s*\d[).]\s*(.+)$/)).filter(Boolean).map(m=>m[1].replace(/^[^\s:：]{1,12}[:：]\s*/,'').trim());
     if(alts.length){out('<p class="empty">눌러서 현재 대사를 바꿔요. 되돌리기(↶)로 원래대로.</p>'+alts.map((a,i)=>`<button class="alt" data-alt="${i}"></button>`).join(''));$$('.alt').forEach((x,i)=>{x.textContent=alts[i];x.onclick=()=>{if(!B(b.id))return toast('그 대사가 지워졌어요');B(b.id).x=alts[i];commit();render();saveSoon();focusB(b.id,'end');toast('대사를 바꿨어요')}});return}}
@@ -522,6 +559,89 @@ $$('[data-ai]').forEach(x=>{x.addEventListener('mousedown',e=>e.preventDefault()
 $('#askBtn').addEventListener('mousedown',e=>e.preventDefault());$('#askBtn').onclick=()=>run('ask');
 $('#askTx').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();run('ask')}});
 
+
+
+/* ---------- 기획안 ---------- */
+const PL_SECS=[['logline','로그라인','한두 문장','누가 · 무엇을 원하고 · 무엇이 막는가를 한두 문장으로.'],['intent','기획의도','','왜 지금 이 이야기인가, 관객이 무엇을 느끼길 바라는가.'],['story','전체 줄거리','결말까지','처음부터 결말까지 빠짐없이. 공모전 기획안은 보통 회차 구분 없이 써요.']];
+const plLen=s=>(s||'').length;
+function setView(v){const pv=v==='plan';document.body.classList.toggle('planv',pv);$('#plan').hidden=!pv;$$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));if(pv)planRender();try{aimSoon()}catch(e){}}
+$$('[data-view]').forEach(b=>{b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>setView(b.dataset.view)});
+function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}
+function planRender(){const pl=P.plan,w=M().work;
+  $('#plan').innerHTML=`<div class="pl-meta"><div><label for="pl-genre">장르</label><input class="pf" id="pl-genre" data-pl="genre" value="${esc(pl.genre)}" placeholder="예: 드라마, 블랙코미디"></div><div><label for="pl-format">형식·분량</label><input class="pf" id="pl-format" data-pl="format" value="${esc(pl.format)}" placeholder="${P.kind==='screen'?'예: 단편 25분 / 16부작':'예: 단막 60분 / 2막'}"></div></div>
+  <div class="pl-total" id="plTot"></div>
+  ${PL_SECS.slice(0,2).map(secHTML).join('')}
+  <section class="pl-sec"><h2>인물소개 <small>${P.characters.length}명</small></h2><p class="pl-hint">왼쪽 인물 탭과 같은 목록이에요. 여기서 고쳐도 같이 바뀌어요.</p><div id="plChars">${P.characters.map((c,i)=>`<div class="pl-ch" data-pc="${c.id}"><input class="pf nm" data-f="name" value="${esc(c.name)}" aria-label="이름"><input class="pf" data-f="age" value="${esc(c.age)}" placeholder="나이" aria-label="나이"><input class="pf role" data-f="role" value="${esc(c.role)}" placeholder="직업 · 관계" aria-label="직업과 관계"><textarea class="pf desc" data-f="desc" rows="2" placeholder="어떤 사람인가 — 원하는 것, 숨기는 것, 변하는 것">${esc(c.desc)}</textarea><div class="ops">${i?`<button data-mv="-1">위로</button>`:''}${i<P.characters.length-1?`<button data-mv="1">아래로</button>`:''}</div></div>`).join('')}</div><button class="add" id="plAddChar">+ 인물 추가</button></section>
+  ${secHTML(PL_SECS[2])}`;
+  $$('#plan textarea').forEach(grow);planCount()}
+function secHTML([k,t,sm,hint]){return `<section class="pl-sec"><h2>${t}${sm?` <small>${sm}</small>`:''}</h2><p class="pl-hint">${hint}</p><textarea class="pf" data-pl="${k}" rows="${k==='logline'?2:5}" aria-label="${t}">${esc(P.plan[k])}</textarea><div class="pl-cnt" data-cnt="${k}"></div></section>`}
+function planCount(){const pl=P.plan;let total=plLen(pl.logline)+plLen(pl.intent)+plLen(pl.story)+P.characters.reduce((a,c)=>a+plLen(c.name)+plLen(c.desc)+plLen(c.role)+8,0);
+  $$('[data-cnt]').forEach(d=>{const n=plLen(pl[d.dataset.cnt]);d.textContent=n.toLocaleString()+'자'+(d.dataset.cnt==='logline'&&n>120?' — 로그라인은 보통 한두 문장(100자 안팎)이에요':'');d.classList.toggle('over',d.dataset.cnt==='logline'&&n>120)});
+  const pages=Math.max(1,Math.ceil((total+300)/1500));$('#plTot').innerHTML=`<span>기획안 <b>약 ${pages}매</b> (A4 · 10pt 기준 어림)</span><span>${total.toLocaleString()}자</span><span style="color:var(--mute)">공모전마다 분량 제한이 있어요 — 예: 5매 이내</span>`}
+$('#plan').addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA')grow(t);const k=t.dataset.pl;
+  if(k){P.plan[k]=t.value}else{const ce=t.closest('[data-pc]');if(!ce)return;const c=P.characters.find(x=>x.id===ce.dataset.pc);if(!c)return;if(t.dataset.f!=='name')c[t.dataset.f]=t.value}
+  saveSoon();planCount()});
+$('#plan').addEventListener('change',e=>{const t=e.target,ce=t.closest('[data-pc]');if(!ce||t.dataset.f!=='name')return;const c=P.characters.find(x=>x.id===ce.dataset.pc),old=c.name,nw=t.value.trim();if(!nw){t.value=old;return}
+  let n=0;P.blocks.forEach(b=>{if(b.s===old){b.s=nw;n++}});c.name=nw;commit();$('#ed').innerHTML=P.blocks.map(bHTML).join('');head();side();saveSoon();if(n)toast(`대사 ${n}개의 인물 이름도 ‘${nw}’로 바꿨어요`)});
+$('#plan').addEventListener('click',e=>{if(e.target.id==='plAddChar'){P.characters.push({id:uid(),name:'새 인물',desc:'',voice:'',age:'',role:''});saveSoon();head();side();planRender();const ins=$$('#plChars .nm');ins[ins.length-1]?.select();return}
+  const mv=e.target.dataset.mv;if(mv){const id=e.target.closest('[data-pc]').dataset.pc,i=P.characters.findIndex(c=>c.id===id),j=i+ +mv;[P.characters[i],P.characters[j]]=[P.characters[j],P.characters[i]];saveSoon();head();side();planRender()}});
+$('#plan').addEventListener('focusin',()=>{try{aimSoon()}catch(e){}});
+
+/* ---------- 아래아한글 (.hwpx) ---------- */
+function planParas(){const pl=P.plan,o=[],sec=(t,x)=>{if(!x||!x.trim())return;o.push({p:24,runs:[{t,c:10}]});x.split(/\n+/).forEach(l=>o.push({runs:[{t:l}]}))};
+  o.push({p:20,runs:[{t:P.title||'제목 없음',c:7}]});const sub=[pl.genre,pl.format,P.author&&('작 '+P.author)].filter(Boolean).join(' · ');if(sub)o.push({p:20,runs:[{t:sub,c:11}]});
+  sec('로그라인',pl.logline);sec('기획의도',pl.intent);
+  if(P.characters.length){o.push({p:24,runs:[{t:'인물소개',c:10}]});P.characters.forEach(c=>{const m=[c.age&&`(${c.age})`,c.role].filter(Boolean).join(' · ');o.push({runs:[{t:c.name,c:8},...(m?[{t:' '+m,c:11}]:[])]});if(c.desc)c.desc.split(/\n+/).forEach(l=>o.push({p:21,runs:[{t:l}]}))})}
+  sec('전체 줄거리',pl.story);return o}
+function scriptParas(){const o=[],sn=sceneNums(),scr=P.kind==='screen';
+  o.push({p:20,runs:[{t:P.title||'제목 없음',c:7}]});const sub=[P.subtitle,P.author&&('작 '+P.author)].filter(Boolean).join(' · ');if(sub)o.push({p:20,runs:[{t:sub,c:11}]});
+  if(P.time||P.place)o.push({p:20,runs:[{t:[P.time&&('때: '+P.time),P.place&&('곳: '+P.place)].filter(Boolean).join('   '),c:11}]});
+  if(P.characters.length){o.push({p:24,runs:[{t:'등장인물',c:10}]});P.characters.forEach(c=>o.push({p:22,runs:[{t:c.name,c:8},{t:'\t'+[c.age,c.role].filter(Boolean).join(', ')}]}))}
+  P.blocks.forEach(b=>{if(b.t==='note')return;if(b.t==='scene')o.push({p:scr?24:25,runs:[{t:(scr?`S#${sn[b.id]}. `:'')+b.x,c:10}]});
+    else if(b.t==='stage')o.push(scr?{runs:[{t:b.x}]}:{p:21,runs:[{t:`(${b.x})`,c:9}]});
+    else if(b.t==='trans')o.push({p:23,runs:[{t:b.x,c:8}]});
+    else o.push({p:22,runs:[{t:b.s||' ',c:8},{t:'\t'+b.x}]})});return o}
+async function hwpOut(kind){persist();toast('한글 문서 만드는 중…');let paras,suffix;
+  if(kind==='plan'){paras=planParas();suffix=' 기획안'}else if(kind==='script'){paras=scriptParas();suffix=''}else{const s=scriptParas();s[0].br=1;paras=planParas().concat(s);suffix=' 기획안+대본'}
+  let blob;try{blob=await HWPX.build(P.title||M().work,paras,{templateUrl:'hwpx/template.json'})}catch(e){return toast('한글 문서를 만들지 못했어요: '+e.message)}
+  const name=fname(suffix+'.hwpx');
+  if(dl){try{await dl.save({filename:name,data:blob});return toast('저장했어요: '+name)}catch(e){if(e.code==='declined')return;if(e.code==='rejected_extension'||e.code==='extension_not_enabled'){try{await dl.save({filename:name+'.zip',data:blob});say('Claude 안에서는 .hwpx로 바로 못 받아서 .zip을 붙였어요. 파일 이름 끝의 .zip만 지우면 한글에서 열려요.',7000);return}catch(x){}}return toast('저장하지 못했어요')}}
+  directDownload(name,blob)?say(`${name} 을(를) 내려받았어요. 한글 2014 이후 버전에서 열려요.`):toast('이 화면에서는 파일을 내려받을 수 없어요')}
+async function importHwpx(buf,fname0){const paras=await HWPX.readText(buf);const p=ensurePlan(blankPlay(P.kind));p.title=fname0.replace(/\.hwpx$/i,'');p.blocks=[];
+  const HEAD={'로그라인':'logline','기획의도':'intent','기획 의도':'intent','인물소개':'chars','인물 소개':'chars','등장인물':'cast','전체 줄거리':'story','줄거리':'story','시놉시스':'story'};
+  let sec=null,first=true,lastChar=null;
+  for(const raw of paras){const t=raw.replace(/\r/g,'').trim();if(!t)continue;
+    if(first){p.title=t;first=false;sec='title';continue}
+    const hk=HEAD[t.replace(/\s+/g,' ')];if(hk){sec=hk;continue}
+    if(t===p.title){sec='title';continue}
+    if(sec==='title'&&!/^S\s*#|^#\s|^\d+\s*장/.test(t)){if(!p.subtitle&&!/^(때|곳):/.test(t))p.subtitle=t;continue}
+    if(/^S\s*#\s*\d+/i.test(t)||/^#\s/.test(t)||/^\d+\s*장[.\s]/.test(t)||/^제\s*\d+\s*장/.test(t)){sec='script';p.blocks.push({id:uid(),t:'scene',s:'',x:t.replace(/^S\s*#\s*\d+\s*\.?\s*/i,'').replace(/^#\s*/,'')});if(/^S\s*#/i.test(t))p.kind='screen';continue}
+    if(sec==='logline'||sec==='intent'||sec==='story'){p.plan[sec]=(p.plan[sec]?p.plan[sec]+'\n':'')+t;continue}
+    if(sec==='chars'){const m=t.match(/^([^\s(·]{1,15})\s*(?:\(([^)]*)\))?\s*(?:·\s*(.+))?$/);if(m&&t.length<40&&!/[.。]$/.test(t)){lastChar={id:uid(),name:m[1],age:m[2]||'',role:m[3]||'',desc:'',voice:''};p.characters.push(lastChar)}else if(lastChar)lastChar.desc=(lastChar.desc?lastChar.desc+'\n':'')+t;continue}
+    if(sec==='cast'&&raw.includes('\t')){const [n,r]=raw.split('\t');if(!p.characters.some(c=>c.name===n.trim()))p.characters.push({id:uid(),name:n.trim(),age:'',role:(r||'').trim(),desc:'',voice:''});continue}
+    if(sec==='cast'&&!raw.includes('\t')&&!/^[(（]/.test(t)){sec='script'}
+    if(raw.includes('\t')){const i=raw.indexOf('\t');p.blocks.push({id:uid(),t:'line',s:raw.slice(0,i).trim(),x:raw.slice(i+1).trim()});continue}
+    if(sec==='script'||sec===null||sec==='cast'){sec=sec||'script';p.blocks.push(...parse(t))}}
+  if(!p.blocks.length)p.blocks=[{id:uid(),t:'stage',s:'',x:''}];
+  [...new Set(p.blocks.filter(b=>b.t==='line').map(b=>b.s))].forEach(n=>{if(n&&!p.characters.some(c=>c.name===n))p.characters.push({id:uid(),name:n,age:'',role:'',desc:'',voice:''})});
+  loadPlay(p,'한글 문서를 가져왔어요 — 서식은 희곡타자기 방식으로 다시 맞췄어요');if(p.plan.logline||p.plan.story)setView('plan')}
+
+/* ---------- AI 연결 ---------- */
+function aiStatus(){const s=HGAI.status();$('#aiSub').textContent=s.ready?(s.id==='claude'?'Claude로 연결됨 · 핀이가 비추는 곳(커서)을 기준으로 도와줘요.':'연결: '+s.label):'AI가 연결되지 않았어요. 쓰기·저장은 AI 없이 모두 돼요.';$('#aiCfg').textContent=s.ready?'연결 바꾸기':'AI 연결하기'}
+function aiSetup(){const st=HGAI.state,P_=HGAI.PROVIDERS;const cur_=st.provider;
+  const fields=id=>(P_[id]?.fields||[]).map(([k,l,ty,ph])=>`<div class="fld"><label for="ai-${k}">${l}</label><input class="lin" style="width:100%" id="ai-${k}" data-k="${k}" type="${ty}" placeholder="${esc(ph)}" value="${esc((st.cfg[id]||{})[k]||'')}" autocomplete="off"></div>`).join('');
+  modal(`<h3>AI 연결</h3><p class="hint">희곡타자기는 AI 없이도 모든 기능이 돼요. AI 드라마투르그(이어 쓰기 · 다듬기 · 말투 점검 · 피드백)를 쓰려면 하나를 골라 연결하세요.</p>
+  <div class="fld"><label for="aiP">연결 방식</label><select id="aiP" class="selx"><option value="auto"${cur_==='auto'?' selected':''}>자동 — Claude 안에서 열면 Claude, 아니면 끔</option>${Object.entries(P_).map(([id,p])=>`<option value="${id}"${cur_===id?' selected':''}>${esc(p.label)}</option>`).join('')}</select></div>
+  <div id="aiF">${fields(cur_)}</div>
+  <p class="hint" id="aiNote"></p>
+  <div class="row"><button id="aiForget">저장된 키 지우기</button><button id="aiTest">연결 시험</button><button class="pri" id="aiSave">저장</button></div>`);
+  const note=()=>{const v=$('#aiP').value;$('#aiNote').textContent=(v==='anthropic'||v==='openai'||v==='server')?(inClaude()?'Claude 안에서는 바깥 AI 주소로 연결할 수 없어요. GitHub 사이트에서 열었을 때 써 주세요.':'API 키는 이 브라우저에만 저장되고, AI 회사로 직접 보내져요. 공용 컴퓨터에서는 쓰지 마세요. 사용 요금은 키 주인에게 청구돼요.'):''};note();
+  $('#aiP').onchange=()=>{$('#aiF').innerHTML=fields($('#aiP').value);note()};
+  const collect=()=>{const o={};$$('#aiF [data-k]').forEach(i=>o[i.dataset.k]=i.value.trim());return o};
+  $('#aiSave').onclick=()=>{HGAI.set($('#aiP').value,collect());aiStatus();closeM();toast('AI 연결을 저장했어요')};
+  $('#aiForget').onclick=()=>{HGAI.forget();aiStatus();closeM();toast('저장된 AI 키와 설정을 지웠어요')};
+  $('#aiTest').onclick=async()=>{HGAI.set($('#aiP').value,collect());aiStatus();$('#aiNote').textContent='시험 중…';try{const t=await HGAI.stream('"연결됨" 한 단어로만 답하세요.',{});$('#aiNote').textContent='응답: '+t.slice(0,60)}catch(e){$('#aiNote').textContent='연결 실패 — '+(e.status===401?'API 키가 맞지 않아요':e instanceof TypeError?'주소에 닿지 못했어요':(e.message||'알 수 없는 오류')).slice(0,120)}}}
+$('#aiCfg').onclick=aiSetup;
 
 /* ---------- 작품 파일 저장 (파일에 연결) ---------- */
 let fileHandle=null;
@@ -581,7 +701,7 @@ idbAll().then(async all=>{for(const f of all){try{await registerFont(f)}catch(e)
 applyPrefs();
 
 /* ---------- 버전·업데이트 소식 ---------- */
-const NEWS=[['1.0','2026-12-08 01:15',['🎭 희곡타자기 ↔ 🎬 시나리오타이퍼 스위치 — 위쪽 ‘희곡 | 시나리오’를 누르면 바뀌어요','🔤 설정에서 폰트·글자 크기·줄 간격을 바꾸고, 내 폰트 파일도 넣을 수 있어요','💡 조명 핀이가 커서 줄을 비춰요 (누르면 끄고 켜요)','📄 .json 작품 파일 · .html 인쇄용 · .txt · .md · Fountain 으로 저장해요']]];
+const NEWS=[['1.1','2026-12-08 03:30',['📝 기획안 — 로그라인 · 기획의도 · 인물소개 · 전체 줄거리를 원고와 따로 써요 (위쪽 ‘기획안’ 탭)','🇰🇷 아래아한글 — 기획안·대본·합본을 .hwpx로 내보내고, .hwpx 대본도 불러와요','🔌 AI 연결 — Claude, 내 API 키(Anthropic · OpenAI 호환)를 골라 붙여요. AI 없이도 모든 기능이 돼요']],['1.0','2026-12-08 01:15',['🎭 희곡타자기 ↔ 🎬 시나리오타이퍼 스위치 — 위쪽 ‘희곡 | 시나리오’를 누르면 바뀌어요','🔤 설정에서 폰트·글자 크기·줄 간격을 바꾸고, 내 폰트 파일도 넣을 수 있어요','💡 조명 핀이가 커서 줄을 비춰요 (누르면 끄고 켜요)','📄 .json 작품 파일 · .html 인쇄용 · .txt · .md · Fountain 으로 저장해요']]];
 $('#verBtn').textContent='v'+VERSION;
 $('#verBtn').onclick=()=>modal(`<h3>${esc(M().brand)} v${VERSION}</h3><p class="hint">${BUILD_TIME} (KST)</p><h4 class="sh4">📢 업데이트 소식</h4>${NEWS.map(([v,t,ls])=>`<p><b>v${v}</b> · ${t}</p><ul class="nl">${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`).join('')}<h4 class="sh4">쓰는 법</h4><ul class="nl"><li>Enter 다음 줄 · Shift+Enter 줄 안에서 줄바꿈</li><li>Tab 또는 ⌘1~5 로 줄 종류 바꾸기</li><li>“이름: ” 을 치면 바로 대사가 돼요</li><li>⌘Z 되돌리기 · ⌘S 저장</li></ul><div class="row"><button data-close class="pri">닫기</button></div>`);
 
@@ -601,7 +721,7 @@ function place(){const d=$('#desk').getBoundingClientRect(),pp=$('.paper').getBo
   bubEl.style.top=(y+pini.offsetHeight+6)+'px';bubEl.style.left=Math.max(8,Math.min(x+w-250,innerWidth-258))+'px'}
 function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of pts){while(lo.length>1&&c(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of pts.reverse()){while(up.length>1&&c(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))}
 function aim(){place();const pr=pini.getBoundingClientRect(),s=pr.width/120,px=pr.left+60*s,py=pr.top+58*s;
-  const e=cur&&elOf(cur),r=e?e.getBoundingClientRect():$('.paper .head').getBoundingClientRect();
+  const pv=document.body.classList.contains('planv'),ae=document.activeElement,e=pv?(ae&&ae.closest&&ae.closest('#plan')?(ae.closest('.pl-ch')||ae):null):(cur&&elOf(cur)),r=e?e.getBoundingClientRect():$('.paper .head').getBoundingClientRect();
   let ang=Math.atan2((r.top+r.height/2)-py,(r.left+r.width*0.35)-px)*180/Math.PI;let rot=ang-180;if(rot<-180)rot+=360;rot=Math.max(-100,Math.min(15,rot));
   pini.querySelector('.head').style.transform=`rotate(${rot}deg)`;
   const a=(rot+180)*Math.PI/180,lx=px+Math.cos(a)*38*s,ly=py+Math.sin(a)*38*s;
@@ -624,9 +744,8 @@ const _run=run;run=async function(mode){pini.classList.add('busy');say({cont:'�
 
 /* ---------- boot ---------- */
 resetHist();render();setTimeout(()=>{aim();let seen=null;try{seen=localStorage.getItem('hgtw.seen');localStorage.setItem('hgtw.seen',VERSION)}catch(e){}if(seen&&seen!==VERSION)return say(`v${VERSION}으로 업데이트됐어요! 왼쪽 위 버전을 누르면 새 소식이 있어요.`,5000);say(P.sample?'안녕하세요, 조명 핀이예요. 커서가 가는 줄을 비춰 드릴게요.':'다시 왔네요! 어디부터 비출까요?')},500);
-(async()=>{let c=window.claude;for(let k=0;k<30&&!(c&&c.use);k++){await new Promise(r=>setTimeout(r,100));c=window.claude}$$('.gd').forEach(x=>x.hidden=true);if(!c||!c.use){$('#aiSub').textContent='AI 드라마투르그는 Claude 안에서 열었을 때 동작해요. 여기서는 쓰기·저장 기능을 모두 쓸 수 있어요.';$$('[data-ai],#askBtn').forEach(x=>x.disabled=true);return}
-  const [s,d,m]=await Promise.all(['sample','downloads','mcp'].map(n=>c.use(n).catch(()=>null)));sample=s;dl=d;mcp=m;if(m)$$('.gd').forEach(x=>x.hidden=false);
-  if(!s){$('#aiSub').textContent='이 화면에서는 AI를 쓸 수 없어요.';$$('[data-ai],#askBtn').forEach(x=>x.disabled=true)}})();
+(async()=>{let c=window.claude;for(let k=0;k<30&&!(c&&c.use);k++){await new Promise(r=>setTimeout(r,100));c=window.claude}$$('.gd').forEach(x=>x.hidden=true);if(!c||!c.use){aiStatus();return}
+  const [s,d,m]=await Promise.all(['sample','downloads','mcp'].map(n=>c.use(n).catch(()=>null)));if(s)HGAI.attachClaude(s);dl=d;mcp=m;if(m)$$('.gd').forEach(x=>x.hidden=false);aiStatus()})();
 }
 </script>
 </body>
